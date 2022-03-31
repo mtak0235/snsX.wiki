@@ -1,0 +1,226 @@
+# Sprint 1 (3.23 ~ )
+
+>### 스프린트 목표
+
+- 기본 게시글(글, 이미지) CRUD
+- Feed list(시간순)
+- 댓글 CD
+- Tag 검색
+
+<br>
+
+## 3.23 수요일
+---
+
+>### 작업 목록
+
+- [기획서 작성](https://github.com/mtak0235/snsX/blob/master/%EA%B8%B0%ED%9A%8D%EC%84%9C.md)
+- Sequence Diagram 작성(1)
+
+<br>
+
+## 3.24 목요일
+---
+
+>### 작업 목록
+
+- [Sequence Diagram 작성(2)](https://github.com/mtak0235/snsX/blob/master/sequenceDiagram.md)
+
+<br>
+
+## 3.25 금요일
+---
+
+>### 멘토링
+
+<br>
+
+## 3.29 화요일
+---
+
+>### 작업 목록
+
+- 환경 세팅
+- ERD 작성
+- Post CUD 구현
+- View 구현
+- 도메인 다이어그램 작성
+
+<br>
+
+>### 작업 세부 사항
+
+1. 환경 세팅
+	- Spring Framework
+	- Spring Boot
+	- Spring Data JPA
+	- Spring Web
+	- Thymeleaf
+	- MySQL
+	- IntelliJ
+
+2. ERD 작성
+![image](https://user-images.githubusercontent.com/48250370/160972467-cf73f6fd-8b86-4585-b612-a4b13569ce7c.png)
+
+3. Post CUD 구현
+- Entity 구현
+	- Post
+	- Image
+	- Comment
+	- BaseTimeEntity
+
+- Repository 구현
+	- PostRepository
+	- ImageRepository
+	- CommentRepository
+	- FileStore
+
+- Service 구현
+	- PostService
+	- PostServiceImpl
+
+- DTO 구현
+	- PostSaveDto
+	- PostUpdateDto
+
+- Controller 구현
+	- PostController
+
+4. View 구현
+- Post_form
+- Post_update_form
+
+5. 도메인 다이어그램
+
+
+
+<br>
+
+>## 이슈 정리
+#### 발생한 이슈
+- Modified Date Error
+	- 이미지 파일 업로드시 Image Table에서 modified_date 필드의 값이 NULL 상태에서 변하지 않는 현상 파악 (update 성공시에도 변환 없음)
+	- Upload 테스트
+
+		<img width="537" alt="image" src="https://user-images.githubusercontent.com/48250370/160970275-0e4ab59d-098c-4a59-bdfe-d4d569507ad1.png">
+
+	- Update 테스트
+
+		<img width="538" alt="image" src="https://user-images.githubusercontent.com/48250370/160970300-9a1c7515-ebb5-4556-827e-1715412cfbd2.png">
+
+
+<br>
+
+#### 해결한 이슈
+
+<br>
+
+## 3.30 수요일
+---
+
+>## 작업 목록
+
+- Post CUD 예외 처리 추가
+- ExceptionAdvisor 구현
+- Exception 타입 추가
+- Controller deletePost 추가
+- View error page 추가
+- Image 객체에 대한 validation 추가(개수 확인)
+- 구현 코드 로직과 Sequence Diagram 흐름 비교
+
+<br>
+
+>### 작업 세부 사항
+
+1. Post CUD 예외 처리 추가
+	- Sequence Diagram에 따른 예외 처리 추가
+
+2. ExceptionAdvisor 구현
+	- CustomizedHandler : 모든 error 검출
+	- SavePostEx : 파일 저장 실패시 error 검출
+	- InvalidPathEx : postId 입력 인자 타입 error 검출
+
+3. Exception 타입 추가
+	- FailImgSaveException
+	- ImageOverUploadedException
+
+4. Controller deletePost 추가
+
+5. View error page 추가
+	- 4xx.html (template)
+	- error.html (template)
+
+6. Image 객체에 대한 validation 추가(개수 확인)
+	- Post에 등록하는 Image 개수에 대한 유효성 확인(uploadPost 확인)
+
+7. 구현 코드 로직과 Sequence Diagram 흐름 비교
+
+<br>
+
+>## 이슈 정리
+#### 발생한 이슈
+- Image Data Remove Error
+	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
+- Image 파일 크기 handling 필요
+- Update시 새로운 이미지 등록이 없으면 기존 등록된 이미지 파일 유지 필요
+
+<br>
+
+#### 해결한 이슈
+- Modified Date Error
+	- 원인 : 사용한 annotation의 오타 확인
+
+		<img width="620" alt="image" src="https://user-images.githubusercontent.com/48250370/160970110-3fda130c-7e02-4fd2-9bfd-446195372b61.png">
+
+	- 해결 : @LastModifiedBy를 @LastModifiedDate로 수정 후 정상 작동 확인
+	
+	- Upload 테스트
+
+		<img width="624" alt="image" src="https://user-images.githubusercontent.com/48250370/160969671-4e38b2af-8a34-4c7c-8c63-a72782ecbe49.png">
+
+	- Update 테스트
+
+		<img width="624" alt="image" src="https://user-images.githubusercontent.com/48250370/160969800-1fd46ef7-fee3-4033-919c-f2f6f2bcd04f.png">
+
+
+<br>
+
+## 3.31 목요일
+---
+
+>## 작업 목록
+
+- 
+
+<br>
+
+>### 작업 세부 사항
+
+1. 
+
+<br>
+
+>## 이슈 정리
+#### 발생한 이슈
+- Image Data Remove Error
+	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
+- Image 파일 크기 handling 필요
+- Update시 새로운 이미지 등록이 없으면 기존 등록된 이미지 파일 유지 필요
+- Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
+
+<br>
+
+#### 해결한 이슈
+
+<br>
+
+
+>## 단어 사전
+
+- database sequence
+- cascade
+- fetch
+
+<br>
+
+>## 참고자료
