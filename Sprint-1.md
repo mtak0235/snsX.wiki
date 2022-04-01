@@ -182,6 +182,50 @@
 
 >## 작업 목록
 
+- Tag 기능 구현
+- Post Entity 내용 추가
+- Post R(Read) 기능 추가
+- 
+
+<br>
+
+>### 작업 세부 사항
+
+1. Tag 기능 구현
+- Entity 구현
+	- HashTag
+	- PostHashTag
+- Repository 구현
+	- HashTagRepository
+	- PostHashTagRepository
+- Service 구현
+	- HashTagService
+	- HashTagServiceImpl
+2. Post Entity 내용 추가
+- PostHashTag Entity와의 관계성 추가
+
+<br>
+
+>## 이슈 정리
+#### 발생한 이슈
+- Image Data Remove Error
+	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
+- Image 파일 크기 handling 필요
+- Update시 새로운 이미지 등록이 없으면 기존 등록된 이미지 파일 유지 필요
+- Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
+- FileStore의 인터페이스 추가
+- 
+
+<br>
+
+#### 해결한 이슈
+
+<br>
+
+## 4.01 금요일
+
+>## 작업 목록
+
 - 
 
 <br>
@@ -194,19 +238,13 @@
 
 >## 이슈 정리
 #### 발생한 이슈
-- Image Data Remove Error
-	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
-- Image 파일 크기 handling 필요
-- Update시 새로운 이미지 등록이 없으면 기존 등록된 이미지 파일 유지 필요
-- Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
-- FileStore의 인터페이스 추가
+- 
 
 <br>
 
 #### 해결한 이슈
 
 <br>
-
 
 >## 단어 사전
 
