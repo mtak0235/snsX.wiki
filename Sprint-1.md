@@ -256,7 +256,8 @@
 	- View page(post_update_form.html) 내에 numOfPostHashTag를 hidden으로 추가
 
 2. View page 추가 및 수정
-
+	- post_result.html 추가
+	- post_update_form.html 내에 image 출력 추가
 <br>
 
 >## 이슈 정리
