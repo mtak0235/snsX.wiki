@@ -261,7 +261,11 @@
 
 >## 이슈 정리
 #### 발생한 이슈
-- 
+- Image Data Remove Error
+	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
+- Image 파일 크기 handling 필요
+- Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
+- View page 내 image 출력 error 확인
 
 <br>
 
