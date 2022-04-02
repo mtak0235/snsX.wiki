@@ -120,6 +120,7 @@
 - View error page 추가
 - Image 객체에 대한 validation 추가(개수 확인)
 - 구현 코드 로직과 Sequence Diagram 흐름 비교
+- DTO 구현
 
 <br>
 
@@ -147,6 +148,9 @@
 	- Post에 등록하는 Image 개수에 대한 유효성 확인(uploadPost 확인)
 
 7. 구현 코드 로직과 Sequence Diagram 흐름 비교
+
+8. DTO 구현
+	- PostResponseDto 구현
 
 <br>
 
@@ -185,7 +189,8 @@
 - Tag 기능 구현
 - Post Entity 내용 추가
 - Post R(Read) 기능 추가
-- 
+- Comment 기능 구현
+- FileStore 수정
 
 <br>
 
@@ -201,8 +206,22 @@
 - Service 구현
 	- HashTagService
 	- HashTagServiceImpl
+	- PostHashTagService
+	- PostHashTagServiceImpl
+
 2. Post Entity 내용 추가
 - PostHashTag Entity와의 관계성 추가
+
+3. Comment 기능 구현
+- Repository 구현
+	- CommentRepository
+	- CommentRepositoryImpl
+- DTO 구현
+	- CommentRequestDto
+	- CommentResponseDto
+
+4. FileStore 수정
+- 기존 file 폴더에 별도로 존재하던 기능을 인터페이스화 시켜 Repository 폴더로 이동
 
 <br>
 
@@ -211,10 +230,8 @@
 - Image Data Remove Error
 	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
 - Image 파일 크기 handling 필요
-- Update시 새로운 이미지 등록이 없으면 기존 등록된 이미지 파일 유지 필요
 - Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
 - FileStore의 인터페이스 추가
-- 
 
 <br>
 
@@ -223,6 +240,37 @@
 <br>
 
 ## 4.01 금요일
+
+>## 작업 목록
+
+- Tag 기능 수정 및 추가
+- View page 추가 및 수정
+
+<br>
+
+>### 작업 세부 사항
+
+1. Tag 기능 수정 및 추가
+	- PostResponseDto에 numOfPostHashTag 필드 추가(PostHashTag 갱신에 사용)
+	- Post와 HashTag Entity에 PostHashTag List 추가(N:M 관계를 1:N, 1:N으로 분할)
+	- PostHashTagServiceImpl의 기능을 HashTagServiceImpl에 통합(storePostHashTags())
+	- View page(post_update_form.html) 내에 numOfPostHashTag를 hidden으로 추가
+
+2. View page 추가 및 수정
+
+<br>
+
+>## 이슈 정리
+#### 발생한 이슈
+- 
+
+<br>
+
+#### 해결한 이슈
+
+<br>
+
+## 4.03 일요일
 
 >## 작업 목록
 
