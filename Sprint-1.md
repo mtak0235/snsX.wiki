@@ -266,6 +266,8 @@
 - Image 파일 크기 handling 필요
 - Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
 - View page 내 image 출력 error 확인
+- PostHashTag Query Error
+	- PostHashTagRepository에서 정의한 JPQL 쿼리문 작동시 error 확인
 
 <br>
 
