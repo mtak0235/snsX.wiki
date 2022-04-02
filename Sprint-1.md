@@ -159,7 +159,6 @@
 - Image Data Remove Error
 	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
 - Image 파일 크기 handling 필요
-- Update시 새로운 이미지 등록이 없으면 기존 등록된 이미지 파일 유지 필요
 
 <br>
 
