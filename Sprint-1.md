@@ -57,32 +57,32 @@
 ![image](https://user-images.githubusercontent.com/48250370/160972467-cf73f6fd-8b86-4585-b612-a4b13569ce7c.png)
 
 3. Post CUD 구현
-- Entity 구현
-	- Post
-	- Image
-	- Comment
-	- BaseTimeEntity
+	- Entity 구현
+		- Post
+		- Image
+		- Comment
+		- BaseTimeEntity
 
-- Repository 구현
-	- PostRepository
-	- ImageRepository
-	- CommentRepository
-	- FileStore
+	- Repository 구현
+		- PostRepository
+		- ImageRepository
+		- CommentRepository
+		- FileStore
 
-- Service 구현
-	- PostService
-	- PostServiceImpl
+	- Service 구현
+		- PostService
+		- PostServiceImpl
 
-- DTO 구현
-	- PostSaveDto
-	- PostUpdateDto
+	- DTO 구현
+		- PostSaveDto
+		- PostUpdateDto
 
-- Controller 구현
-	- PostController
+	- Controller 구현
+		- PostController
 
 4. View 구현
-- Post_form
-- Post_update_form
+	- Post_form
+	- Post_update_form
 
 5. 도메인 다이어그램
 
@@ -196,31 +196,31 @@
 >### 작업 세부 사항
 
 1. Tag 기능 구현
-- Entity 구현
-	- HashTag
-	- PostHashTag
-- Repository 구현
-	- HashTagRepository
-	- PostHashTagRepository
-- Service 구현
-	- HashTagService
-	- HashTagServiceImpl
-	- PostHashTagService
-	- PostHashTagServiceImpl
+	- Entity 구현
+		- HashTag
+		- PostHashTag
+	- Repository 구현
+		- HashTagRepository
+		- PostHashTagRepository
+	- Service 구현
+		- HashTagService
+		- HashTagServiceImpl
+		- PostHashTagService
+		- PostHashTagServiceImpl
 
 2. Post Entity 내용 추가
-- PostHashTag Entity와의 관계성 추가
+	- PostHashTag Entity와의 관계성 추가
 
 3. Comment 기능 구현
-- Repository 구현
-	- CommentRepository
-	- CommentRepositoryImpl
-- DTO 구현
-	- CommentRequestDto
+	- Repository 구현
+		- CommentRepository
+		- CommentRepositoryImpl
+	- DTO 구현
+		- CommentRequestDto
 	- CommentResponseDto
 
 4. FileStore 수정
-- 기존 file 폴더에 별도로 존재하던 기능을 인터페이스화 시켜 Repository 폴더로 이동
+	- 기존 file 폴더에 별도로 존재하던 기능을 인터페이스화 시켜 Repository 폴더로 이동
 
 <br>
 
