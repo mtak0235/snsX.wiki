@@ -217,7 +217,7 @@
 		- CommentRepositoryImpl
 	- DTO 구현
 		- CommentRequestDto
-	- CommentResponseDto
+		- CommentResponseDto
 
 4. FileStore 수정
 	- 기존 file 폴더에 별도로 존재하던 기능을 인터페이스화 시켜 Repository 폴더로 이동
@@ -258,6 +258,10 @@
 2. View page 추가 및 수정
 	- post_result.html 추가
 	- post_update_form.html 내에 image 출력 추가
+
+3. Comment 기능 추가
+	- PostServiceImpl 내에 comment delete 기능 추가
+
 <br>
 
 >## 이슈 정리
