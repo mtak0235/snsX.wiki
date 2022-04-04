@@ -12,7 +12,7 @@
 >### 작업 목록
 
 - [기획서 작성](https://github.com/mtak0235/snsX/blob/master/%EA%B8%B0%ED%9A%8D%EC%84%9C.md)
-- Sequence Diagram 작성(1)
+- [Sequence Diagram 작성](https://github.com/mtak0235/snsX/issues/4)
 
 <br>
 
@@ -20,7 +20,7 @@
 
 >### 작업 목록
 
-- [Sequence Diagram 작성(2)](https://github.com/mtak0235/snsX/blob/master/sequenceDiagram.md)
+- [Sequence Diagram 작성](https://github.com/mtak0235/snsX/issues/4)
 
 <br>
 
@@ -38,7 +38,6 @@
 - ERD 작성
 - Post CUD 구현
 - View 구현
-- 도메인 다이어그램 작성
 
 <br>
 
@@ -54,7 +53,8 @@
 	- IntelliJ
 
 2. ERD 작성
-![image](https://user-images.githubusercontent.com/48250370/160972467-cf73f6fd-8b86-4585-b612-a4b13569ce7c.png)
+
+	![image](https://user-images.githubusercontent.com/48250370/160972467-cf73f6fd-8b86-4585-b612-a4b13569ce7c.png)
 
 3. Post CUD 구현
 	- Entity 구현
@@ -83,10 +83,6 @@
 4. View 구현
 	- Post_form
 	- Post_update_form
-
-5. 도메인 다이어그램
-
-
 
 <br>
 
@@ -190,6 +186,8 @@
 - Post R(Read) 기능 추가
 - Comment 기능 구현
 - FileStore 수정
+- 단일페이지 조회 구현
+- ERD
 
 <br>
 
@@ -222,12 +220,15 @@
 4. FileStore 수정
 	- 기존 file 폴더에 별도로 존재하던 기능을 인터페이스화 시켜 Repository 폴더로 이동
 
+5. 단일페이지 조회 구현
+
+6. ERD
+![](https://user-images.githubusercontent.com/64305493/161488440-d9af698d-3363-46a5-8270-37267bd42ead.png)
+
 <br>
 
 >## 이슈 정리
 #### 발생한 이슈
-- Image Data Remove Error
-	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
 - Image 파일 크기 handling 필요
 - Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
 - FileStore의 인터페이스 추가
@@ -235,6 +236,13 @@
 <br>
 
 #### 해결한 이슈
+
+- Image Data Remove Error
+	- Post 제거시에만 이미지가 제거되도록 변경
+- Dto 사용 방식에 대한 변경 가능성 논의
+	- 추후 구현 방식에 따라 변경 예정
+- FileStore의 인터페이스 추가
+	- 구조 통일
 
 <br>
 
@@ -266,10 +274,7 @@
 
 >## 이슈 정리
 #### 발생한 이슈
-- Image Data Remove Error
-	- UpdatePost 기능 수행 후에도 Image Table에 데이터가 삭제되지 않고 남아있는 현상 파악
 - Image 파일 크기 handling 필요
-- Dto 사용 방식에 대한 변경 가능성 고려(Post upload시 글, 작성자 정보와 이미지 등록 view 페이지가 다른 경우 입력 정보에 따라서 사용할 Dto를 분리)
 - View page 내 image 출력 error 확인
 - PostHashTag Query Error
 	- PostHashTagRepository에서 정의한 JPQL 쿼리문 작동시 error 확인
@@ -277,6 +282,18 @@
 <br>
 
 #### 해결한 이슈
+- View page 내 image 출력 error 확인
+
+	- 원인 : src property에 local image path를 넣어 서버에 대해 재요청이 안됨
+
+		<img width="200" alt="image" src="https://user-images.githubusercontent.com/48946398/161490496-cc57bae8-bd55-4ab8-9bdc-cdc1cd46564a.png">
+	
+	- 서버 재요청을 위한 controller 생성
+
+		<img width="200" alt="image" src="https://user-images.githubusercontent.com/48946398/161490320-961972c8-ae29-441d-b84b-80945a3e5653.png">
+
+- PostHashTag Query Error
+	- (추가 필요)
 
 <br>
 
@@ -284,19 +301,83 @@
 
 >## 작업 목록
 
-- 
+- Sequence Diagram 내용 수정 및 추가
+- Tag search
+- Feed list 조회
+- 전체 controller 내부 함수명 변경
+- PostHashTag 관련 내용 수정
 
 <br>
 
 >### 작업 세부 사항
 
-1. 
+1. Sequence Diagram
+	- search by tag 수정
+	- showPosts, getPost, updatePost
+
+2. Tag search
+	- 태그 기반 검색 Query 작성
+	- 태그 검색 logic
+	- 태그 feed list view
+
+3. Feed list 조회
+	- 스크롤 방식의 feed list view
+	- feed list logic
+
+4. 전체 controller 내부 함수명 변경
+
+5. PostHashTag 관련 내용 수정
+	- numOfPostHashTag를 이용하는 방식 -> HashTagServiceImpl 내에서 size()를 이용해 체크
+	- PostResponseDto 내에 numOfPostHashTag 제거
+	- Post_update_form.html numOfPostHashTag 제거
+	- storePostHashTags(Post post, Long numOfPostHashTag) -> storePostHashTags(Post post)
 
 <br>
 
 >## 이슈 정리
 #### 발생한 이슈
-- 
+- Image 파일 크기 handling 필요
+
+<br>
+
+#### 해결한 이슈
+
+- Image 파일 크기 handling 필요
+	- application.properties 내에 내용 추가
+		- spring.servlet.multipart.max-file-size=3MB (이미지 개별 크기)
+		- spring.servlet.multipart.max-request-size=10MB (총 요청 크기, default 10MB)
+
+<br>
+
+## 4.04 월요일
+
+>## 작업 목록
+
+- Tag search 기능 보완
+- Feed list 조회 보완
+- Tag, Feed list 병합 및 동작 테스트
+
+<br>
+
+>### 작업 세부 사항
+
+1. Tag search
+	- 태그 기반 검색 Query 작성
+	- 태그 feed list view
+
+2. Feed list 조회
+	- 스크롤 방식의 feed list view
+
+3. Tag, Feed list 병합 및 동작 테스트
+
+<br>
+
+>## 이슈 정리
+#### 발생한 이슈
+- JPQL 작동 error
+	- 
+- Feed list View page error
+	- 
 
 <br>
 
@@ -306,9 +387,9 @@
 
 >## 단어 사전
 
-- database sequence
-- cascade
-- fetch
+- 
+- 
+- 
 
 <br>
 
