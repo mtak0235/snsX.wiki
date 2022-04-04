@@ -380,18 +380,17 @@
 >## 이슈 정리
 #### 발생한 이슈
 - JPQL 작동 error
-	- 
+	- @Query로 받아온 결과를 TagFeedResponseDto로 변환 불가
+
 - Feed list View page error
 	- 
 
 <br>
 
 #### 해결한 이슈
+- JPQL 작동 error
+	- 원인 : 쿼리의 결과의 객체 변환은 상속받은 JpaRepository에 입력받은 지네릭스에 해당하는 타입만이 가능
+
+	- 해결 : 모든 타입이 기본으로 상속받는 Object를 이용하여 반환 후, PostService에서 반환할 객체로 변환
 
 <br>
-
->## 단어 사전
-
-- []()
-- []()
-- []()
