@@ -288,12 +288,17 @@
 
 		<img width="200" alt="image" src="https://user-images.githubusercontent.com/48946398/161490496-cc57bae8-bd55-4ab8-9bdc-cdc1cd46564a.png">
 	
-	- 서버 재요청을 위한 controller 생성
+	- 해결 : 서버 재요청을 위한 controller 생성
 
 		<img width="200" alt="image" src="https://user-images.githubusercontent.com/48946398/161490320-961972c8-ae29-441d-b84b-80945a3e5653.png">
 
 - PostHashTag Query Error
-	- (추가 필요)
+
+	- 원인 : @Query 방식은 DB에 대해 단일 쿼리가 실행되어 DB의 내용이 변화, 기존의 영속성 컨텍스트의 정보와 차이가 발생
+	
+		<img width="546" alt="image" src="https://user-images.githubusercontent.com/48250370/161562774-5db088e2-fc77-477a-a07c-ddb73639433f.png">
+
+	- 해결 : @Modifying 을 이용해 영속성 컨텍스트를 flush()
 
 <br>
 
