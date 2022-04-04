@@ -387,7 +387,7 @@
 
 >## 단어 사전
 
-- 
+- [mtak](https://velog.io/@mtak0235/sprint-1-%EC%9A%A9%EC%96%B4%EC%82%AC%EC%A0%84)
 - 
 - 
 
