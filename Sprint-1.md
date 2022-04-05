@@ -422,7 +422,5 @@
 <br>
 
 #### 해결한 이슈
-- Feed list View page error
-	- 
 
 <br>
