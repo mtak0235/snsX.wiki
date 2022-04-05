@@ -383,7 +383,7 @@
 	- @Query로 받아온 결과를 TagFeedResponseDto로 변환 불가
 
 - Feed list View page error
-	- 
+	- 무한 스크롤 현상 확인
 
 <br>
 
