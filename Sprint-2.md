@@ -13,6 +13,9 @@
 - Post 테이블 구조 수정
 - 스프린트 1 테스트 케이스 작성
 
-### ERD
+### table schema
 <img width="808" alt="스크린샷 2022-05-10 오후 4 56 07" src="https://user-images.githubusercontent.com/48946398/167578444-531845fc-8c8d-44a8-89e1-66ffac42d608.png">
+
+### erd
+<img width="1489" alt="스크린샷 2022-05-11 오전 9 44 38" src="https://user-images.githubusercontent.com/48946398/167746916-2b19ad0f-08b1-46ec-890d-459a35bf2d12.png">
 
